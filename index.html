@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坦克大战 - Tank Battle</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>坦克大战</h1>
+            <div class="stats">
+                <div class="stat">
+                    <span class="label">分数</span>
+                    <span class="value" id="score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">生命</span>
+                    <span class="value" id="lives">3</span>
+                </div>
+                <div class="stat">
+                    <span class="label">关卡</span>
+                    <span class="value" id="level">1</span>
+                </div>
+                <div class="stat">
+                    <span class="label">剩余敌人</span>
+                    <span class="value" id="enemies-left">0</span>
+                </div>
+            </div>
+        </div>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="controls-info">
+            <p><strong>操作说明：</strong>WASD / 方向键 移动 | 空格 射击 | P 暂停 | R 重新开始</p>
+        </div>
+    </div>
+
+    <!-- 开始界面 -->
+    <div id="startScreen" class="overlay">
+        <div class="overlay-content">
+            <h1>坦克大战</h1>
+            <p>保卫你的基地，消灭所有敌人！</p>
+            <button id="startBtn" class="btn">开始游戏</button>
+        </div>
+    </div>
+
+    <!-- 游戏结束界面 -->
+    <div id="gameOverScreen" class="overlay hidden">
+        <div class="overlay-content">
+            <h1 id="gameOverTitle">游戏结束</h1>
+            <p id="gameOverReason"></p>
+            <p>最终得分：<span id="finalScore">0</span></p>
+            <button id="restartBtn" class="btn">重新开始</button>
+        </div>
+    </div>
+
+    <!-- 关卡完成界面 -->
+    <div id="levelCompleteScreen" class="overlay hidden">
+        <div class="overlay-content">
+            <h1>关卡完成！</h1>
+            <p>准备进入下一关...</p>
+            <p>当前得分：<span id="levelScore">0</span></p>
+        </div>
+    </div>
+
+    <!-- 暂停界面 -->
+    <div id="pauseScreen" class="overlay hidden">
+        <div class="overlay-content">
+            <h1>游戏暂停</h1>
+            <p>按 P 继续游戏</p>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/bullet.js"></script>
+    <script src="js/tank.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
